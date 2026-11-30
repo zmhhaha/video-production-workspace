@@ -25,7 +25,7 @@ const ABOVE_LEFT_FRAME = 12;
 const ABOVE_RIGHT_FRAME = 30;
 const ARRIVAL_FRAME = 40;
 const DARKEN_START_FRAME = 20;
-const RIGHT_WALL_COLOR = '#191919';
+const RIGHT_WALL_COLOR = '#283848';
 
 let mounted = null;
 
