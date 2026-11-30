@@ -10,7 +10,7 @@ const STROKE = 4;
 const DOT_RADIUS = 14;
 const BACKGROUND_COLOR = 0x202328;
 const LEFT_BOX_COLOR = 0xffffff;
-const RIGHT_BOX_COLOR = 0x48e8b4;
+const RIGHT_BOX_COLOR = 0x76d7ff;
 const DOT_COLOR = 0x3b82f6;
 
 // Scene-relative cues within the confirmed 168-frame recording interval.
