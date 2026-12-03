@@ -28,10 +28,10 @@ function add(parent, name, attributes, text) {
 function makeNotice(parent) {
   const svg = overlay(parent);
   const group = add(svg, 'g', {transform: 'translate(52 54)', opacity: 0});
-  add(group, 'rect', {width: 218, height: 54, rx: 7, fill: '#293a36', 'fill-opacity': .94, stroke: '#efe7cd', 'stroke-opacity': .65});
+  add(group, 'rect', {width: 244, height: 58, rx: 7, fill: '#293a36', 'fill-opacity': .94, stroke: '#efe7cd', 'stroke-opacity': .65});
   add(group, 'path', {d: 'M17 31q6 -6 12 0t12 0 M17 23q6 -6 12 0t12 0', fill: 'none', stroke: '#c1e0dd', 'stroke-width': 2, 'stroke-linecap': 'round'});
-  add(group, 'text', {x: 55, y: 35, fill: '#fff0d7', 'font-size': 24, 'letter-spacing': '.8', 'font-family': `${FONT}, Noto Sans CJK SC, Noto Sans SC, sans-serif`}, '下一场大水');
-  return group;
+  const label = add(group, 'text', {x: 55, y: 38, fill: '#fff0d7', 'font-size': 27, 'letter-spacing': '.8', 'font-family': `${FONT}, Noto Sans CJK SC, Noto Sans SC, sans-serif`}, '下一场大水');
+  return {group, label};
 }
 
 // Sample the actual river triangles so water, particles and deposits share the same surface.
@@ -70,7 +70,7 @@ function makeDeposit(scene, sample, own) {
   const count = 170;
   for (let i = 0; i <= count; i++) {
     const u = i / count, x = mix(SHORE_FROM, SHORE_TO, u);
-    const width = (.031 + .012 * Math.sin(2.95 * x)) * (.55 + .45 * Math.sin(Math.PI * u));
+    const width = (.046 + .015 * Math.sin(2.95 * x)) * (.55 + .45 * Math.sin(Math.PI * u));
     for (let j = 0; j <= 4; j++) {
       const v = j / 4;
       const p = sample(x, shoreV(x) + width * (v * 2 - 1));
@@ -86,7 +86,7 @@ function makeDeposit(scene, sample, own) {
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geometry.setIndex(indices);
-  const uniforms = {settled: {value: 0}, scour: {value: 0}, tea: {value: new THREE.Color('#b29875')}, silt: {value: new THREE.Color('#dfc49c')}};
+  const uniforms = {settled: {value: 0}, scour: {value: 0}, tea: {value: new THREE.Color('#aa8156')}, silt: {value: new THREE.Color('#e6bc85')}};
   const material = own(new THREE.ShaderMaterial({
     uniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide,
     vertexShader: `varying vec2 st; void main(){ st = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
@@ -101,7 +101,7 @@ function makeDeposit(scene, sample, own) {
         float ends = smoothstep(0.,.095,st.x) * (1.-smoothstep(.88,1.,st.x));
         float fill = smoothstep(0.,.55,settled*1.25 - .26*patchWeight + .12*grain);
         float erode = 1. - scour*(.64 + .34*patchWeight);
-        gl_FragColor = vec4(mix(tea,silt,.36*grain+.55*patchWeight),feather*ends*fill*erode*.95);
+        gl_FragColor = vec4(mix(tea,silt,.36*grain+.55*patchWeight),feather*ends*fill*erode);
         #include <colorspace_fragment>
       }`
   }));
@@ -117,7 +117,7 @@ function makeParticles(scene, own) {
   geometry.rotateX(-Math.PI / 2);
   const material = own(new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
-    uniforms: {rim: {value: new THREE.Color('#685a49')}, body: {value: new THREE.Color('#d3ae80')}, light: {value: new THREE.Color('#ead0a2')}},
+    uniforms: {rim: {value: new THREE.Color('#765739')}, body: {value: new THREE.Color('#dbad76')}, light: {value: new THREE.Color('#f0cf9d')}},
     vertexShader: `varying vec2 st; void main(){ st = uv*2.-1.; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position,1.); }`,
     fragmentShader: `
       varying vec2 st;
@@ -157,7 +157,7 @@ function stageSediment(state, t, seconds, flood) {
     const branch = i % 4 ? -.28 : .27;
     const v = .5 + branch * split + (.26 - .12 * split) * (noise(seed + 2) - .5);
     const gate = smooth(33, 35.7, x) * (1 - smooth(54.5, 56.3, x));
-    const size = (.021 + .021 * noise(seed + 3)) * appear * gate;
+    const size = (.029 + .022 * noise(seed + 3)) * appear * gate;
     grain(x, v, size, 1.30, .060, flood);
   }
   const reset = smooth(11.72, 12.55, t);
@@ -171,7 +171,7 @@ function stageSediment(state, t, seconds, flood) {
     const restingV = shoreV(landing) + .047 * (noise(seed + 3) - .5);
     const x = landing - (3.5 + 2.15 * noise(seed + 4)) * (1 - slowApproach);
     const v = mix(.65 + .22 * noise(seed + 3), restingV, slowApproach);
-    const size = (.027 + .020 * noise(seed + 5)) * smooth(departure, departure + .34, t);
+    const size = (.037 + .023 * noise(seed + 5)) * smooth(departure, departure + .34, t);
     const pickup = 9.48 + .81 * noise(seed + 6);
     const elapsed = Math.max(0, t - pickup);
     const carried = i % 3 === 0;
@@ -225,6 +225,15 @@ export async function mount(root, context) {
     light.position.set(-14, 20, -12);
     scene.add(light);
     const {water, river} = buildWatershed(scene, own);
+    // Keep the shared river geometry and soften the transverse glints for this close view.
+    const material = river.mesh.material;
+    const fragment = material.fragmentShader
+      .replace('0.15 + ripple * 0.31', '0.16 + ripple * 0.09')
+      .replace('(0.51 + 0.30 * fleck)', '(0.13 + 0.16 * fleck)')
+      .replace('windows * local * splitAccent * .47', 'windows * local * splitAccent * .34')
+      .replace('core * band * relay * tail', 'core * band * relay * tail * .24');
+    if (fragment === material.fragmentShader) throw new Error('Expected river shader for the sandbar shot');
+    material.fragmentShader = fragment;
     const sample = surfaceSampler(river);
     const deposit = makeDeposit(scene, sample, own);
     const particles = makeParticles(scene, own);
@@ -260,7 +269,10 @@ export async function renderAt(context) {
   stageSediment(state, t, seconds, flood);
   rain(frame).forEach((d, i) => state.rainPaths[i].setAttribute('d', d));
   state.rainLayer.setAttribute('opacity', mix(.13, .067, smooth(5, 13, t)));
-  state.notice.setAttribute('opacity', scenario);
+  const settling = smooth(5.6, 6.05, t) * (1 - smooth(8.14, 8.57, t));
+  const caption = t < HIGH_WATER_BEAT ? '细泥沉积' : '涨水带走细泥';
+  if (state.notice.label.textContent !== caption) state.notice.label.textContent = caption;
+  state.notice.group.setAttribute('opacity', Math.max(settling, scenario));
   state.renderer.render(state.scene, state.camera);
 }
 
