@@ -1,0 +1,10 @@
+{
+  "schema": "video.project-catalog.v1",
+  "id": "42cdbe72-fa7b-4834-99df-f4c4d7a7f969",
+  "title": "一场雨怎样走到海里",
+  "visibility": "active",
+  "created_at": 1796233949.8584244,
+  "updated_at": 1796234049.9882734,
+  "version_count": 2,
+  "latest_version": "d70bd94b-e59a-4111-a3b7-754acb7042e0"
+}
