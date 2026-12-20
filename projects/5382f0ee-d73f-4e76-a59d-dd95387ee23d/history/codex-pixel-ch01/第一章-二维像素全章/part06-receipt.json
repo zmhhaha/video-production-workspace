@@ -1,0 +1,219 @@
+{
+  "kind": "independent-canvas-preview",
+  "project_id": "5382f0ee-d73f-4e76-a59d-dd95387ee23d",
+  "visual_candidate": "0215b71a-9ca8-433f-8b3e-93858a1bbda3",
+  "source_run": "6aff0e16-6b29-4454-8ea8-3b19a5cf2047",
+  "render_id": "9704fb05-590f-5e4d-9b47-ffad25830c1e",
+  "source_sha256": "6dd9999f63644e02976d5f079df72dc88b963a2d44b3345f3f15f9f8106c17a0",
+  "film_sha256": "e9c8bef77d2c9f9043a20bf6569cac9724bd0d021bfd52d7b91c74d1f32b1781",
+  "style": "16:9 二维像素动画，借鉴 Minecraft 的方块轮廓与颗粒感。原创人物与场景，全片平面像素精灵、横向或正侧四分之三视角、前中后景分层视差，首选 Canvas 2D。避免三维体素建模、透视旋转、游戏界面和现成游戏角色。按 320×180 或 640×360 整数倍最近邻放大，像素边缘利落，轮廓深紫褐，用明暗色簇、阶梯状高光与接触影勾出体积。方一鸣是三年级小男孩，方头短黑发带一小撮翘发，暖黄连帽衫、湖蓝书包、红白球鞋，肩肘腕弯折，手脚长度稳定，眉眼与小嘴在脸内逐帧做表情。书房有木格书架、青瓷笔筒、米白红格作文本、竹杆黑锋毛笔。午后金色窗光斜照书桌，窗外蓝绿方块城、左侧条纹摊、右侧井盖、上方小太阳。逗号为黑墨滴小精灵。\n第一段重在动作和发现的惊喜。方一鸣带惯性跑进书房，书包一颠，急停前倾扑到桌前，双手摊开作文本，眼睛先瞄笔筒，靠近后才屈肘拿笔；切到握笔特写，手指在字下，竹杆转正露出竖排可读的“落笔成真”，一线金光逐字闪过，挑眉睁眼，稳稳留足读字时间。字形可用高清中文字体绘制，笔杆、手和脸不互相遮挡。后续聚焦一个动作或笑点，靠切镜引导视线，避免分屏。保持已确认的对白、时间轴和角色身份。",
+  "frame_count": 315,
+  "audio_seconds": 9.12,
+  "fps": 24,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "audio_sha256": "ea4a9f5daa915ec10df81473eb105bfefad1fcd959c1cd07a280a0197d04e91b",
+  "alignment_sha256": "7e00d37ff3691708d425abadfa731526c7a687ba79285ace5c2359cb616ac01c",
+  "clock": {
+    "anchors": [
+      {
+        "end": 1,
+        "start": 0,
+        "start_seconds": 0.08
+      },
+      {
+        "end": 2,
+        "start": 1,
+        "start_seconds": 0.24
+      },
+      {
+        "end": 3,
+        "start": 2,
+        "start_seconds": 0.4
+      },
+      {
+        "end": 5,
+        "start": 4,
+        "start_seconds": 0.88
+      },
+      {
+        "end": 6,
+        "start": 5,
+        "start_seconds": 1.04
+      },
+      {
+        "end": 7,
+        "start": 6,
+        "start_seconds": 1.24
+      },
+      {
+        "end": 8,
+        "start": 7,
+        "start_seconds": 1.4
+      },
+      {
+        "end": 9,
+        "start": 8,
+        "start_seconds": 1.56
+      },
+      {
+        "end": 10,
+        "start": 9,
+        "start_seconds": 1.68
+      },
+      {
+        "end": 12,
+        "start": 11,
+        "start_seconds": 2.4
+      },
+      {
+        "end": 13,
+        "start": 12,
+        "start_seconds": 2.56
+      },
+      {
+        "end": 14,
+        "start": 13,
+        "start_seconds": 2.8
+      },
+      {
+        "end": 16,
+        "start": 15,
+        "start_seconds": 3.36
+      },
+      {
+        "end": 17,
+        "start": 16,
+        "start_seconds": 3.52
+      },
+      {
+        "end": 18,
+        "start": 17,
+        "start_seconds": 3.76
+      },
+      {
+        "end": 19,
+        "start": 18,
+        "start_seconds": 3.92
+      },
+      {
+        "end": 20,
+        "start": 19,
+        "start_seconds": 4.12
+      },
+      {
+        "end": 22,
+        "start": 21,
+        "start_seconds": 4.84
+      },
+      {
+        "end": 23,
+        "start": 22,
+        "start_seconds": 5.0
+      },
+      {
+        "end": 25,
+        "start": 24,
+        "start_seconds": 5.48
+      },
+      {
+        "end": 26,
+        "start": 25,
+        "start_seconds": 5.64
+      },
+      {
+        "end": 27,
+        "start": 26,
+        "start_seconds": 5.76
+      },
+      {
+        "end": 28,
+        "start": 27,
+        "start_seconds": 5.92
+      },
+      {
+        "end": 29,
+        "start": 28,
+        "start_seconds": 6.12
+      },
+      {
+        "end": 30,
+        "start": 29,
+        "start_seconds": 6.24
+      },
+      {
+        "end": 31,
+        "start": 30,
+        "start_seconds": 6.44
+      },
+      {
+        "end": 32,
+        "start": 31,
+        "start_seconds": 6.68
+      },
+      {
+        "end": 34,
+        "start": 33,
+        "start_seconds": 6.84
+      },
+      {
+        "end": 35,
+        "start": 34,
+        "start_seconds": 7.04
+      },
+      {
+        "end": 38,
+        "start": 37,
+        "start_seconds": 7.52
+      },
+      {
+        "end": 39,
+        "start": 38,
+        "start_seconds": 7.68
+      },
+      {
+        "end": 40,
+        "start": 39,
+        "start_seconds": 7.92
+      },
+      {
+        "end": 41,
+        "start": 40,
+        "start_seconds": 8.12
+      },
+      {
+        "end": 42,
+        "start": 41,
+        "start_seconds": 8.24
+      },
+      {
+        "end": 43,
+        "start": 42,
+        "start_seconds": 8.4
+      },
+      {
+        "end": 44,
+        "start": 43,
+        "start_seconds": 8.56
+      },
+      {
+        "end": 45,
+        "start": 44,
+        "start_seconds": 8.72
+      },
+      {
+        "end": 46,
+        "start": 45,
+        "start_seconds": 8.84
+      }
+    ],
+    "duration_seconds": 9.12,
+    "recording_sha256": "ea4a9f5daa915ec10df81473eb105bfefad1fcd959c1cd07a280a0197d04e91b",
+    "segment_id": "guess"
+  },
+  "snapshot_sha256": "0fa7b61329e89ef9d5b4bb5fecff0f1b3946f4eafe1ff0a7c2dcb47b9ac56751",
+  "bytes": 1121299,
+  "video_sha256": "b211ce1306e32f60d138f55821f54077d28cd3c608130cc6a8ed9088ec95c203"
+}

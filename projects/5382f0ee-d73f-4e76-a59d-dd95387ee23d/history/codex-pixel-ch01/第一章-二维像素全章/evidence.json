@@ -1,0 +1,86 @@
+[
+  {
+    "name": "01 笔杆上的四个字.mp4",
+    "frames": 275,
+    "start": 0,
+    "audio_correlation": 0.9999023675918579,
+    "sha": "d7d41bbe3e71a5559d96e3edf7be131699d377c83e1a55ff851224b7d25dcb51"
+  },
+  {
+    "name": "02 给“热”加把劲.mp4",
+    "frames": 312,
+    "start": 275,
+    "audio_correlation": 0.999726414680481,
+    "sha": "5dc05eca6d10934b8389fe14e23c803d93785afccc6c5e858ad11b0cd01e09df"
+  },
+  {
+    "name": "03 谁先吃到了冰淇淋.mp4",
+    "frames": 335,
+    "start": 587,
+    "audio_correlation": 0.9999162554740906,
+    "sha": "4f54331c1351a93e80f0aedfd7de2dfea8c955b61cba51ae5e2349e6ce61096d"
+  },
+  {
+    "name": "04 再添一个试试.mp4",
+    "frames": 252,
+    "start": 922,
+    "audio_correlation": 0.9997512698173523,
+    "sha": "e014adcc1d416b4017db310235d660a22c158fb0cef0b83ff56acd9c6f7ed3fc"
+  },
+  {
+    "name": "05 井盖开张啦.mp4",
+    "frames": 275,
+    "start": 1174,
+    "audio_correlation": 0.9999096989631653,
+    "sha": "7fc9c9a2b955c7c5cfeec4e9097b2201c0768f955cdcd62b50f5897f70d99247"
+  },
+  {
+    "name": "06 第三个，猜猜看.mp4",
+    "frames": 315,
+    "start": 1449,
+    "audio_correlation": 0.9995922446250916,
+    "sha": "b211ce1306e32f60d138f55821f54077d28cd3c608130cc6a8ed9088ec95c203"
+  },
+  {
+    "name": "07 谁给太阳擦擦汗.mp4",
+    "frames": 258,
+    "start": 1764,
+    "audio_correlation": 0.9996281266212463,
+    "sha": "07ccd93b4628a50decb59fbdc76342a82eda19f9cf6189c276000876eed09da0"
+  },
+  {
+    "name": "08 朋友看得见吗.mp4",
+    "frames": 229,
+    "start": 2022,
+    "audio_correlation": 0.9999577403068542,
+    "sha": "ad86d41f16b273af14bb099375703f4ba5d8fc9b12da7d9d074651aa4430da3c"
+  },
+  {
+    "name": "09 把那声“啪嗒”写进去.mp4",
+    "frames": 248,
+    "start": 2251,
+    "audio_correlation": 0.9996444582939148,
+    "sha": "66ab002d1935e9de8771078c53724b1078cd94c73f38ac4eec77e476be95edf0"
+  },
+  {
+    "name": "10 哪句让你想低头看鞋.mp4",
+    "frames": 415,
+    "start": 2499,
+    "audio_correlation": 0.9999684691429138,
+    "sha": "6e3f682d649abf161069ce7007053296ed8544545cd25735f50af1fe66d20674"
+  },
+  {
+    "name": "11 换你写一句.mp4",
+    "frames": 279,
+    "start": 2914,
+    "audio_correlation": 0.999667763710022,
+    "sha": "df4581a0cc4cc427cc3dfaa7341ad9c98ee6408726e9d8090aebd113168c9c7c"
+  },
+  {
+    "name": "12 笔尖又抬起来了.mp4",
+    "frames": 185,
+    "start": 3193,
+    "audio_correlation": 0.9997342228889465,
+    "sha": "071e4aa5e71691a7510d88538c32baa0ba2fd3f543137572ca01de3de2d8cc6c"
+  }
+]

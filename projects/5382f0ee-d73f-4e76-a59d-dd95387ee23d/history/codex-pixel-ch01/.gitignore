@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.mp4
+*.wav
+*.png
+*.ffconcat
+*.ffmeta
+观看版/
