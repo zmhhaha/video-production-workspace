@@ -155,7 +155,7 @@ function runBoy(c,x,y,phase,drive,brake,t) {
 }
 
 const calligraphy=[[14336, 14448, 14448, 524256, 524287, 6398, 8000, 32540, 32568, 15280, 8135, 7238, 15878, 63248, 254872, 2093304, 1048572, 58254, 24967, 32135, 32642, 256], [24672, 24800, 522208, 522208, 14448, 117880, 117980, 113856, 16128, 2016, 992, 16256, 16368, 50160, 130944, 32760, 3146751, 3146496, 3670784, 4136704, 4193792, 2096128], [768, 9984, 58880, 50688, 1536, 28160, 32256, 8128, 3576, 104504, 235544, 111512, 63480, 62328, 58136, 62232, 1178396, 1679340, 2065862, 2031747, 1966080, 1572864], [3072, 3072, 64512, 65472, 4032, 9728, 65472, 59328, 32704, 28608, 28608, 28608, 32704, 944064, 4194240, 4194303, 13311, 58240, 123328, 114912, 98416, 24], [8192, 28800, 29120, 12736, 14528, 2037984, 2096240, 130160, 26232, 156540, 1040878, 254183, 24673, 286816, 1040480, 516192, 24672, 24672, 24672, 28672, 24576, 8192], [0, 1920, 3840, 3584, 32768, 260096, 130944, 4088, 3836, 3600, 3696, 3808, 1984, 1920, 1792, 3968, 15808, 30960, 520255, 4186119, 2064384, 0], [768, 1792, 1792, 1792, 65280, 65472, 4088, 2032, 1920, 3968, 8128, 12992, 30304, 123760, 522040, 2097144, 987132, 774, 771, 768, 768, 512]];
-export function drawCharacter(c,pose={}){
+function paintCharacter(c,pose={}){
  const {part,x,y,t=0,s=1,emotion='calm',look=.85,down=0,blink=0,drive=1,phase=t*10.1,brake=0}=pose;
  if(part==='head'){heroHead(c,x,y,s,look,down,blink,emotion,t);return}
  if(part==='glyph'){
@@ -186,3 +186,12 @@ export function drawCharacter(c,pose={}){
  }
  runBoy(c,x,y,phase,drive,brake,t)
 }
+
+// This observer reports only completed actor calls. Lettering is a separate brush prop.
+let completedActorDraws=0;
+export function drawCharacter(ctx, pose={}) {
+  const result=paintCharacter(ctx,pose);
+  if(pose.part!=='glyph') completedActorDraws++;
+  return result;
+}
+export function characterDrawCount(){return completedActorDraws}
